@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <link rel="stylesheet" href="./src/style.css">
+       <link rel="fonts" href="https://fonts.googleapis.com/css?family=News+Cycle">
+       <link rel="img" href="./src/img/blue-abstract-background-with-light-spots.jpg">
+       <script type="module" src="./src/main.js"></script>
+       <title>Document</title>
+</head>
+
+<body>
+       <navbar class="navbar">
+              <div class="navbar-g1">
+                     <img class="logo" src="./src/img/Gemini_Generated_Image_iyurhoiyurhoiyur.png" alt="Logo Exchange">
+                     <div>
+                            <div class="navbar-g1-el" style="font-size: 20px;">
+                                   Currency<span style="color: #35cf7d;">Pro</span>
+                            </div>
+                     </div>
+                     
+              </div>
+              <div class="navbar-g2">
+                     <div class="navbar-g2-el" style="color: #ffffff">Converter</div>
+                     <div class="navbar-g2-el" style="color: #949494">Chart</div>
+                     <div class="navbar-g2-el" style="color: #949494">Alerts</div>
+                     <div class="navbar-g2-el" style="color: #949494">Business</div>
+              </div>
+              <div class="navbar-g3">
+                     <div class="navbar-g3-el" style="color: #949494">Login</div>
+                     <div class="navbar-g3-btn"
+                            style="display:flex;justify-content:center;align-items:center;height: 30px; width:70px;background-color: #124b67;border-radius: 5px;">
+                            <div style="color:#ccc2c2">Sign Up</div>
+                     </div>
+              </div>
+       </navbar>
+       <header>Convert Currency</header>
+       <div class="container-main">
+              <!-- Bloque DE -->
+              <div class="chain1">
+                     <span class="text-layout">De</span>
+                     <div class="loader"></div>
+
+                     <div class="container1" style="display:none">
+                            <div class="code-and-flag-1">
+                                   <img class="flag-container-1" src="" alt="">
+                                   <span id="code1"></span>
+                            </div>
+                            <input class="valor-A" type="number" placeholder="0.00">
+                     </div>
+                     <div class="list-flags" style="display:none">
+                            <div class="list-flags-top">
+                                   <ion-icon name="search"></ion-icon>
+                                   <input class="list-flags-top-input" type="text" placeholder="Buscar">
+                            </div>
+                            <div class="list-flags-bottom">
+                                   <ul>
+                                          
+                                   </ul>
+                            </div>
+                     </div>
+              </div>
+              <!-- Icono de Intercambio -->
+              <button class="arrow-container">
+                     <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="arrow-icon" viewBox="0 0 24 24">
+                            <path
+                                   d="M16.05 12.05 21 17l-4.95 4.95-1.414-1.415L17.172 18H4v-2h13.172l-2.536-2.535zm-8.1-10 1.414 1.414-2.536 2.535H20v2H6.828l2.536 2.536L7.95 11.95 3 7z" />
+                     </svg>
+              </button>
+
+              <!-- Bloque A -->
+              <div class="chain2">
+                     <span class="text-layout">A</span>
+                     <div class="loader"></div>
+                     <div class="container2" style="display:none">
+                            <div class="code-and-flag-2">
+                                   <img class="flag-container-2" src="https://flagcdn.com/w320/gb.png" alt="">
+                                   <span id="code2"></span>
+                            </div>
+                            <input class="valor-B" type="text" placeholder="0.00">
+                     </div>
+                     <div class="list-flags" style="display:none">
+                            <div class="list-flags-top">
+                                   <ion-icon name="search"></ion-icon>
+                                   <input class="list-flags-top-input" type="text" placeholder="Buscar">
+                            </div>
+                            <div class="list-flags-bottom">
+                                   <ul>
+                                          
+                                   </ul>
+                            </div>
+                     </div>
+              </div>
+       </div>
+       <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+       <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+       <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+       <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>
