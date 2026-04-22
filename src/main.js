@@ -1,5 +1,19 @@
-let arrayMaestro;
+import spinner from "./spinner.js";
+import convertCurrency from "./rate.js";
+import appInitial from "./appInitial.js";
+import { paint } from "./paint.js";
 
+
+
+export let estadoApp = {
+
+       left: {},
+       right: {code: 'USD',
+       },
+       monto: 1,
+       rate: 0,
+}
+export let arrayMaestro;
 
 async function apiInicial() {
        try {
@@ -7,6 +21,7 @@ async function apiInicial() {
               const jsonData = await response.json();
 
               // Retornamos el valor para que quien llame a apiInicial lo reciba
+              
               return jsonData.currency;
        } catch (error) {
               console.log("Error en la API:", error);
@@ -21,14 +36,13 @@ async function modalInicial() {
        arrayMaestro = crearArrayMaestro(listaFinal, arrayApi2);
 
        insertarListaFinal(arrayMaestro);
-       
-       const moneda = await apiInicial();
-       actualizarUI(moneda);
+       //const moneda = await apiInicial();
+       estadoApp.left.code = await apiInicial();
+       await actualizarUI(estadoApp);
 }
 
-
-function actualizarUI(moneda) {
-       const loader = document.querySelectorAll(".loader");
+async function actualizarUI(estadoApp) {
+      /* const loader = document.querySelectorAll(".loader");
        const cont1 = document.querySelector(".container1");
        const flag = document.querySelectorAll(".list-flags");
        const cont2 = document.querySelector(".container2");
@@ -37,42 +51,28 @@ function actualizarUI(moneda) {
        flag.forEach((f) => (f.style.display = "flex"));
 
        cont1.style.display = "flex";
-       cont2.style.display = "flex";
+       cont2.style.display = "flex";*/
 
-       const moneda1 = document.getElementById("code1");
-       const bandera = document.querySelector(".flag-container-1");
+       estadoApp.left = arrayMaestro.find((e) => e.code === estadoApp.left.code);
+       estadoApp.right = arrayMaestro.find((e) => e.code === estadoApp.right.code);
 
-       const moneda2 = document.getElementById("code2");
-       const bandera2 = document.querySelector(".flag-container-2");
 
-       const buscarBandera = arrayMaestro.find((e) => e.code === moneda);
-       const monedaUSD = arrayMaestro.find((e) => e.code === "USD");
 
-       // 2. Le asignamos la nueva URL
-       if (buscarBandera) {
-              bandera.src = `${buscarBandera.flag}`;
-       }
-
-       moneda1.textContent = `${moneda}`;
-
-       if (monedaUSD) {
-              bandera2.src = `${monedaUSD.flag}`;
-       }
-       moneda2.textContent = `${monedaUSD.code}`;
-
+       console.log("antes del appInitial");
+       paint('left', estadoApp);
+       console.log("izquierda");
+       
+       paint('right', estadoApp);
+       spinner("both", "off");
        configurarEventosModales();
-
-
-
 }
 document.addEventListener("DOMContentLoaded", () => {
        
        modalInicial();  
 });
 
-const APIKEY = import.meta.env.VITE_API_KEY;
+export const APIKEY = import.meta.env.VITE_API_KEY;
 const listaFinal = {};
-
 
 //const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -112,6 +112,29 @@ async function extraer() {
        arrayApi2 = codesApi2;
        // console.log(arrayApi2); // [['usd', 'united dolar'], [...], etc   ]
 }
+
+
+
+
+// probando ultima api de conversión
+/* async function convertirCambio(){
+
+       const moneda1 = 'USD';
+       const moneda2 = 'PEN';
+       const monto = 5;
+
+       let cambio = await fetch(`
+              https://v6.exchangerate-api.com/v6/${APIKEY}/pair/${moneda1}/${moneda2}/${monto}
+              `);
+       let rpta = await cambio.json();
+       console.log(
+              `1 dolar equivale a ${rpta.conversion_rate}; mientras que ${monto} dolares equivalen a ${rpta.conversion_result} `,
+       );
+       
+}
+await convertirCambio();*/
+
+
 
 /*await convertir();
 await extraer();*/
