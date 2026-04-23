@@ -1,8 +1,9 @@
 import { estadoApp } from "./main.js";
 import convertCurrency from "./rate";
 import { arrayMaestro } from "./main";
+import { calculateRight } from "./calculate.js";
 
-export const paint = (side, estadoApp) => {
+export const paintFlagCont = (side, estadoApp) => {
        const cont = document.querySelector(
               `[data-side="${side}"] .container1, [data-side="${side}"] .container2`,
        );
@@ -19,18 +20,19 @@ export const paint = (side, estadoApp) => {
                      bandera1.src = `${estadoApp.left.flag}`;
                      moneda1.textContent = `${estadoApp.left.code}`;
 
-                     flag.style.display = "flex";
-                     cont.style.display = "flex";
+                     //flag.style.display = "flex";
+                     //cont.style.display = "flex";
+
                      break;
 
               case "right":
                      bandera2.src = `${estadoApp.right.flag}`;
                      moneda2.textContent = `${estadoApp.right.code}`;
 
-                     flag.style.display = "flex";
-                     cont.style.display = "flex";
+                     //flag.style.display = "flex";
+                     //cont.style.display = "flex";
                      break;
        }
 };
 
-export default paint;
+export default paintFlagCont;

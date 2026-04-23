@@ -1,28 +1,33 @@
 import spinner from "./spinner.js";
-import convertCurrency from "./rate.js";
+import rate from "./rate.js";
 import appInitial from "./appInitial.js";
-import { paint } from "./paint.js";
-
-
+import { paintFlagCont } from "./paint.js";
+import { calculateLeft, calculateRight } from "./calculate.js";
 
 export let estadoApp = {
-
        left: {},
-       right: {code: 'USD',
-       },
+       right: { code: "USD" },
        monto: 1,
        rate: 0,
-}
+};
+
+const options = { method: "GET" };
+export const APIKEY_IP = import.meta.env.VITE_API_KEY_IP;
+
+
 export let arrayMaestro;
 
 async function apiInicial() {
        try {
-              const response = await fetch("https://ipapi.co/json/");
-              const jsonData = await response.json();
+              //const response = await fetch("https://ipapi.co/json/"); muy limitado
+              //const response = await fetch("https://ipwho.is/");
 
+              const response = await fetch(`https://ip-intelligence.abstractapi.com/v1?api_key=${APIKEY_IP}`,
+                     options);
+              const jsonData = await response.json();
               // Retornamos el valor para que quien llame a apiInicial lo reciba
               
-              return jsonData.currency;
+              return jsonData.currency.code;
        } catch (error) {
               console.log("Error en la API:", error);
               return "USD"; // Valor por defecto en caso de error
@@ -32,37 +37,36 @@ async function apiInicial() {
 async function modalInicial() {
 
        await convertir();
-       //await extraer();
+       await extraer();
        arrayMaestro = crearArrayMaestro(listaFinal, arrayApi2);
 
        insertarListaFinal(arrayMaestro);
        //const moneda = await apiInicial();
        estadoApp.left.code = await apiInicial();
+       console.log(estadoApp.left.code);
+       
        await actualizarUI(estadoApp);
 }
 
 async function actualizarUI(estadoApp) {
-      /* const loader = document.querySelectorAll(".loader");
-       const cont1 = document.querySelector(".container1");
-       const flag = document.querySelectorAll(".list-flags");
-       const cont2 = document.querySelector(".container2");
-
-       loader.forEach((l) => (l.style.display = "none"));
-       flag.forEach((f) => (f.style.display = "flex"));
-
-       cont1.style.display = "flex";
-       cont2.style.display = "flex";*/
+       
+       spinner("both", "on");
 
        estadoApp.left = arrayMaestro.find((e) => e.code === estadoApp.left.code);
        estadoApp.right = arrayMaestro.find((e) => e.code === estadoApp.right.code);
 
+       paintFlagCont("left", estadoApp);       
+       paintFlagCont("right", estadoApp);
+       await rate(estadoApp);
+       calculateRight(estadoApp.monto)
+
+       const valorA = document.querySelector('.valor-A');
+       const valorB = document.querySelector('.valor-B');
+
+       valorA.value = estadoApp.monto;
+       valorB.value = calculateRight(estadoApp.monto);
 
 
-       console.log("antes del appInitial");
-       paint('left', estadoApp);
-       console.log("izquierda");
-       
-       paint('right', estadoApp);
        spinner("both", "off");
        configurarEventosModales();
 }
@@ -72,6 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 export const APIKEY = import.meta.env.VITE_API_KEY;
+
 const listaFinal = {};
 
 //const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

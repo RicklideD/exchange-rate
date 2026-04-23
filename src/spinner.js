@@ -8,24 +8,27 @@ const spinner = (side, status) => {
               spinner("right", status);
               return; 
        }
-       const loader = document.querySelectorAll(`[data-side="${side}"] .loader`);
+       const loader = document.querySelector(`[data-side="${side}"] .loader`);
 
        const cont = document.querySelector(
               `[data-side="${side}"] .container1, [data-side="${side}"] .container2`,
        );
-       const flag = document.querySelectorAll(
+       const flag = document.querySelector(
               `[data-side="${side}"] .list-flags`,
        );
 
 
        switch (status) {
               case "off":
-                     loader.forEach((l) => (l.style.display = "none"));
+                     loader.style.display = "none";
+                     flag.style.display = "flex";
+                     cont.style.display = "flex";
                      break;
 
               case "on":
-                     loader.forEach((l) => (l.style.display = "flex"));
-                     flag.forEach((f) => (f.style.display = "none"));
+                     loader.style.display = "flex";
+                     //flag.forEach((f) => (f.style.display = "none"));
+                     flag.style.display = "none";
                      cont.style.display = "none";
                      break;
        }

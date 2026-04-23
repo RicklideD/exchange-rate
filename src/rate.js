@@ -1,16 +1,16 @@
 
-import { APIKEY } from "./main";
+import { APIKEY, estadoApp } from "./main";
 
-async function convertCurrency(moneda1, moneda2, monto1 = 1) {
+async function rate(estadoApp) {
        let cambio = await fetch(`
-              https://v6.exchangerate-api.com/v6/${APIKEY}/pair/${moneda1}/${moneda2}/${monto1}
+                     https://v6.exchangerate-api.com/v6/${APIKEY}/pair/${estadoApp.left.code}/${estadoApp.right.code}
               `);
+
+
        let res = await cambio.json();
+       estadoApp.rate= res.conversion_rate;
 
-       let monto2 = res.conversion_result;
-
-       return monto2;
 }
-//await convertirCambio();
 
-export default convertCurrency;
+
+export default rate;
