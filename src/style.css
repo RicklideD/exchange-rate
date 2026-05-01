@@ -279,6 +279,7 @@ option{
        width: 100%;
        background-color: #14263d;
        position: relative;
+       gap:5px;
     z-index: 101; /* Siempre por encima de la lista */
 }
 
@@ -290,6 +291,10 @@ option{
        width:100%;
        border-radius: 8px;
        box-sizing: border-box;
+       color:#1d2228
+}
+.lupa{
+       margin-left: .5em;
 }
 .list-flags-bottom{
        display: flex;

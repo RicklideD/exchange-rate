@@ -3,12 +3,17 @@ import rate from "./rate.js";
 import appInitial from "./appInitial.js";
 import { paintFlagCont } from "./paint.js";
 import { calculateLeft, calculateRight } from "./calculate.js";
+import configurarEventosModales from "./configurarEventosModales.js";
+import paintMonto from "./paintMonto.js";
+import delayInput from "./delayInput.js";
 
 export let estadoApp = {
        left: {},
        right: { code: "USD" },
        monto: 1,
+       resultado: 0,
        rate: 0,
+       timer: null,
 };
 
 const options = { method: "GET" };
@@ -45,10 +50,10 @@ async function modalInicial() {
        estadoApp.left.code = await apiInicial();
        console.log(estadoApp.left.code);
        
-       await actualizarUI(estadoApp);
+       await actualizarUI(estadoApp, paintMonto);
 }
 
-async function actualizarUI(estadoApp) {
+async function actualizarUI(estadoApp, paintMonto) {
        
        spinner("both", "on");
 
@@ -58,17 +63,19 @@ async function actualizarUI(estadoApp) {
        paintFlagCont("left", estadoApp);       
        paintFlagCont("right", estadoApp);
        await rate(estadoApp);
-       calculateRight(estadoApp.monto)
+       
+       calculateRight(estadoApp);
 
-       const valorA = document.querySelector('.valor-A');
+       /*const valorA = document.querySelector('.valor-A');
        const valorB = document.querySelector('.valor-B');
 
        valorA.value = estadoApp.monto;
-       valorB.value = calculateRight(estadoApp.monto);
+       valorB.value = calculateRight(estadoApp.monto); */
+       paintMonto(estadoApp);
 
 
        spinner("both", "off");
-       configurarEventosModales();
+       configurarEventosModales(estadoApp, paintMonto, delayInput);
 }
 document.addEventListener("DOMContentLoaded", () => {
        
@@ -204,65 +211,4 @@ const insertarListaFinal = (lista) => {
 
        u_l[0].innerHTML = htmlModal1;
        u_l[1].innerHTML = htmlModal2;
-};
-
-
-const configurarEventosModales = function () {
-       // seleccion de contenedores de la lista
-       const modalesBanderas = document.querySelectorAll(".list-flags");
-
-       // iterando sobre cada chain
-       modalesBanderas.forEach((contenedor) => {
-              // buscamos los elementos solo dentro de este contenedor específico
-              const inputBusqueda = contenedor.querySelector(
-                     ".list-flags-top-input",
-              );
-              const listaDesplegable =
-                     contenedor.querySelector(".list-flags-bottom");
-              const opcionesPaíses = contenedor.querySelectorAll("li");
-
-
-              // evento para abrir el modal al hacer click o foco en el input
-              inputBusqueda.addEventListener("focus", () => {
-                     // Cerramos cualquier otro que esté abierto primero (limpieza)
-                     document
-                            .querySelectorAll(".list-flags-bottom")
-                            .forEach((m) => m.classList.remove("open"));
-
-                     listaDesplegable.classList.add("open");
-              });
-
-              // evento para filtrar el buscador
-              inputBusqueda.addEventListener("input", () => {
-                     const valor = inputBusqueda.value.toLowerCase();
-                     opcionesPaíses.forEach((li) => {
-                            const texto = li.textContent.toLowerCase();
-                            li.style.display = texto.includes(valor)
-                                   ? "flex"
-                                   : "none";
-                     });
-              });
-
-              // evento para seleccionar un país
-              opcionesPaíses.forEach((li) => {
-                     li.addEventListener("click", () => {
-                            const codePais =
-                            li.querySelector(".code").textContent;
-
-                            inputBusqueda.value = codePais;
-                            listaDesplegable.classList.remove("open");
-                     });
-              });
-
-
-       });
-
-       // cerrar modales al hacer click fuera
-       document.addEventListener("click", (e) => {
-              if (!e.target.closest(".list-flags")) {
-                     document
-                            .querySelectorAll(".list-flags-bottom")
-                            .forEach((m) => m.classList.remove("open"));
-              }
-       });
 };

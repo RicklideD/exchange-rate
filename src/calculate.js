@@ -1,13 +1,21 @@
 import { estadoApp } from "./main";
 
-const calculateRight = (monto1) => {
-       let monto2 = monto1 / estadoApp.rate;
-       return monto2;
+const calculateRight = (estadoApp) => {
+       //console.log("--- DEBUG  ---");
+       //console.log("monto:", estadoApp.monto);
+       //console.log("rate:", estadoApp.rate);
+
+       const operacion = estadoApp.monto * estadoApp.rate;
+       //console.log("Operación bruta:", operacion);
+       estadoApp.resultado = parseFloat(operacion.toFixed(5));
+       //console.log("Resultado final guardado:", estadoApp.resultado);
+       return estadoApp.resultado;
 };
 
-const calculateLeft = (monto2) => {
-       let monto1 = monto2 * estadoApp.rate;
-       return monto1;
+const calculateLeft = (estadoApp) => {
+       const operacion = estadoApp.monto / estadoApp.rate;
+       estadoApp.resultado = parseFloat(operacion.toFixed(5));
+       return estadoApp.resultado;
 };
 
 export {calculateRight, calculateLeft};
