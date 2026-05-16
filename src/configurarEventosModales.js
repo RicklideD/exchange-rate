@@ -21,6 +21,8 @@ export const configurarEventosModales = function (estadoApp, paintMonto, delayIn
                      contenedor.querySelector(".list-flags-bottom");
               const opcionesPaíses = contenedor.querySelectorAll("li");
 
+
+              // evento para los inputs de los montos
               const inputMontoA = document.querySelector('.valor-A');
               const inputMontoB = document.querySelector(".valor-B");
 
