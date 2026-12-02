@@ -1,20 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
        <meta charset="UTF-8">
        <meta name="viewport" content="width=device-width, initial-scale=1.0">
        <link rel="stylesheet" href="./src/style.css">
-       <link rel="fonts" href="https://fonts.googleapis.com/css?family=News+Cycle">
+       <link rel="preconnect" href="https://fonts.googleapis.com">
+       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+       <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
        <link rel="img" href="./src/img/blue-abstract-background-with-light-spots.webp">
        <script type="module" src="./src/main.js"></script>
-       <title>Document</title>
+       <title>Conversor de Divisas</title>
 </head>
 
 <body>
        <navbar class="navbar">
               <div class="navbar-g1">
-                     <img class="logo" src="./src/img/Gemini_Generated_Image_iyurhoiyurhoiyur.webp" alt="Logo Exchange">
+                     <img class="logo" src="./src/img/Gemini_Generated_Image_iyurhoiyurhoiyur.webp" alt="Logo de CurrencyPro">
                      <div>
                             <div class="navbar-g1-el" style="font-size: 20px;">
                                    Currency<span style="color: #35cf7d;">Pro</span>
@@ -23,20 +25,22 @@
                      
               </div>
               <div class="navbar-g2">
-                     <div class="navbar-g2-el" style="color: #ffffff">Converter</div>
-                     <div class="navbar-g2-el" style="color: #949494">Chart</div>
-                     <div class="navbar-g2-el" style="color: #949494">Alerts</div>
-                     <div class="navbar-g2-el" style="color: #949494">Business</div>
+                     <div class="navbar-g2-el" style="color: #ffffff">Conversor</div>
+                     <div class="navbar-g2-el" style="color: #949494">Gráficos</div>
+                     <div class="navbar-g2-el" style="color: #949494">Alertas</div>
+                     <div class="navbar-g2-el" style="color: #949494">Empresas</div>
               </div>
-              <div class="navbar-g3">
-                     <div class="navbar-g3-el" style="color: #949494">Login</div>
+              <div class="navbar-g3" style="width: auto; gap: 16px;">
+                     <div class="navbar-g3-el" style="color: #949494; white-space: nowrap;">Iniciar sesión</div>
                      <div class="navbar-g3-btn"
-                            style="display:flex;justify-content:center;align-items:center;height: 30px; width:70px;background-color: #124b67;border-radius: 5px;">
-                            <div style="color:#ccc2c2">Sign Up</div>
+                            style="display:flex;justify-content:center;align-items:center;height: 30px; padding: 0 14px; background-color: #124b67;border-radius: 5px; white-space: nowrap;">
+                            <div style="color:#ccc2c2">Registrarse</div>
                      </div>
               </div>
        </navbar>
-       <header>Convert Currency</header>
+       <header>
+              <h1>Conversor de Divisas</h1>
+       </header>
        <div class="container-main">
               <!-- Bloque DE -->
               <div class="chain1" data-side="left">
@@ -53,7 +57,7 @@
                      <div class="list-flags" style="display:none">
                             <div class="list-flags-top">
                                    <ion-icon name="search" class="lupa"></ion-icon>
-                                   <input class="list-flags-top-input" type="text" placeholder="Buscar">
+                                   <input class="list-flags-top-input" type="text" placeholder="Buscar moneda...">
                             </div>
                             <div class="list-flags-bottom">
                                    <ul>
@@ -63,7 +67,7 @@
                      </div>
               </div>
               <!-- Icono de Intercambio -->
-              <button class="arrow-container">
+              <button class="arrow-container" type="button" aria-label="Intercambiar monedas" title="Intercambiar monedas">
                      <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="arrow-icon" viewBox="0 0 24 24">
                             <path
                                    d="M16.05 12.05 21 17l-4.95 4.95-1.414-1.415L17.172 18H4v-2h13.172l-2.536-2.535zm-8.1-10 1.414 1.414-2.536 2.535H20v2H6.828l2.536 2.536L7.95 11.95 3 7z" />
@@ -80,12 +84,13 @@
                                    <span id="code2"></span>
                             </div>
                             <input class="valor-B" type="text" placeholder="0.00">
+                            <div class="loader loader-inline" style="display: none;"></div>
                      </div>
                      <div class="list-flags" style="display:none">
                             <div class="list-flags-top">
                                    <ion-icon name="search"
                                    class="lupa"></ion-icon>
-                                   <input class="list-flags-top-input" type="text" placeholder="Buscar">
+                                   <input class="list-flags-top-input" type="text" placeholder="Buscar moneda...">
                             </div>
                             <div class="list-flags-bottom">
                                    <ul>
@@ -95,8 +100,6 @@
                      </div>
               </div>
        </div>
-       <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-       <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
        <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
        <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 </body>

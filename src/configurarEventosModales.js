@@ -30,12 +30,6 @@ export const configurarEventosModales = function (estadoApp, paintMonto, delayIn
               inputMontoA.addEventListener("input", (e) => delayInput(e, estadoApp, 'left'));
               inputMontoB.addEventListener("input", (e) =>delayInput(e, estadoApp, 'right'),);
 
-              
-
-              //selecciona el valor de data-side del chain
-              
-              
-
 
               // evento para abrir el modal al hacer click o foco en el input
               inputBusqueda.addEventListener("focus", () => {
@@ -62,7 +56,7 @@ export const configurarEventosModales = function (estadoApp, paintMonto, delayIn
               opcionesPaíses.forEach((li) => {
                      li.addEventListener("click", async () => {
                             const ancestro = li.closest("[data-side]");
-                            console.log("¿Encontré al ancestro?:", ancestro);
+                            
                             const ladoModal =
                                    li.closest("[data-side]").dataset.side;
                             const codePais = li.querySelector(".code").textContent;
@@ -84,6 +78,43 @@ export const configurarEventosModales = function (estadoApp, paintMonto, delayIn
                      });
               });
        });
+
+       // evento para intercambiar los valores de los modales
+       const btnIntercambio = document.querySelector(".arrow-container");
+       if (btnIntercambio) {
+              btnIntercambio.addEventListener("click", async () => {
+                     [estadoApp.left, estadoApp.right] = [
+                            estadoApp.right,
+                            estadoApp.left,
+                     ];
+
+                     paintFlagCont("left", estadoApp);
+                     paintFlagCont("right", estadoApp);
+
+                     const inputBusquedaLeft = document.querySelector(
+                            '[data-side="left"] .list-flags-top-input',
+                     );
+                     const inputBusquedaRight = document.querySelector(
+                            '[data-side="right"] .list-flags-top-input',
+                     );
+                     if (inputBusquedaLeft && inputBusquedaRight) {
+                            [
+                                   inputBusquedaLeft.value,
+                                   inputBusquedaRight.value,
+                            ] = [
+                                   inputBusquedaRight.value,
+                                   inputBusquedaLeft.value,
+                            ];
+                     }
+
+                     const valorA = document.querySelector(".valor-A");
+                     estadoApp.monto = parseFloat(valorA.value) || 0;
+
+                     await rate(estadoApp);
+                     calculateRight(estadoApp);
+                     paintMonto(estadoApp, "left");
+              });
+       }
 
        // cerrar modales al hacer click fuera
        document.addEventListener("click", (e) => {

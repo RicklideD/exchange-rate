@@ -1,6 +1,3 @@
-
-
-
 const spinner = (side, status) => {
 
        if (side === "both") {

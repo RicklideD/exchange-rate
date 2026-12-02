@@ -1,11 +1,7 @@
-
-import { calculateLeft, calculateRight } from "./calculate";
-
 export const paintMonto = (estadoApp, side) =>{
 
        const valorA = document.querySelector(".valor-A");
        const valorB = document.querySelector(".valor-B");
-
 
        if(side === 'left'){
               valorB.value = estadoApp.resultado;

@@ -10,6 +10,13 @@ const delayInput = (e, estadoApp, side) =>{
        clearTimeout(estadoApp.timer);
        const nuevoValor = parseFloat(e.target.value) || 0;
 
+       const valorB = document.querySelector(".valor-B");
+       const loaderInline = document.querySelector(".container2 .loader-inline");
+       if (side !== "right" && valorB && loaderInline) {
+              valorB.style.display = "none";
+              loaderInline.style.display = "block";
+       }
+
        estadoApp.timer = setTimeout(() => {
               
 
@@ -22,8 +29,13 @@ const delayInput = (e, estadoApp, side) =>{
               }
 
               paintMonto(estadoApp, side);
-              console.log("fin del delayinput");
+
+              if (valorB && loaderInline) {
+                     loaderInline.style.display = "none";
+                     valorB.style.display = "";
+              }
               
-       }, 2000);
+              
+       }, 1700);
 }
 export default delayInput;
